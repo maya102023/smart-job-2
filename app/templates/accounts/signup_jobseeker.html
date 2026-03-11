@@ -1,0 +1,237 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Job Seeker Account - Job Portal{% endblock %}
+
+{% block extra_css %}
+<style>
+  .auth-bg {
+    background:
+      radial-gradient(circle at top left, rgba(59,130,246,0.28), transparent 60%),
+      radial-gradient(circle at top right, rgba(168,85,247,0.30), transparent 60%),
+      linear-gradient(135deg, #020617, #020617);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center auth-bg p-4 sm:p-6 lg:p-8">
+    <div class="w-full max-w-xl glass-card rounded-2xl p-7 border border-slate-700/70 bg-slate-950/80 shadow-[0_24px_80px_rgba(15,23,42,0.9)]">
+        
+        <h2 class="text-3xl font-semibold mb-6 text-center
+                   bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-300 
+                   text-transparent bg-clip-text">
+            Create Job Seeker Account
+        </h2>
+
+        <form method="POST" enctype="multipart/form-data" class="space-y-6">
+
+            <!-- Full Name -->
+            <div class="space-y-1">
+                <label for="full_name" class="block text-sm font-medium text-slate-200">Full Name</label>
+                <input type="text" name="full_name" id="full_name" required
+                       class="w-full px-4 py-3 bg-slate-900/80 border border-slate-700/80 rounded-lg text-sm text-slate-100
+                              focus:ring-2 focus:ring-indigo-500/60 focus:border-indigo-400 transition-all
+                              hover:border-slate-500">
+            </div>
+
+            <!-- Email -->
+    <!-- Email -->
+<!-- Email -->
+<div class="space-y-1">
+    <label for="email" class="block text-sm font-medium text-slate-200">
+        Email address
+    </label>
+
+    <input type="email"
+           name="email"
+           id="email"
+           required
+           placeholder="you@example.com"
+           class="w-full px-4 py-3 bg-slate-900/80 border border-slate-700/80 rounded-lg text-sm text-slate-100
+                  focus:ring-2 focus:ring-indigo-500/60 focus:border-indigo-400 transition-all
+                  hover:border-slate-500 invalid:border-rose-500">
+
+    <p id="email-error" class="text-rose-400 text-xs hidden">
+        Please enter a valid email address.
+    </p>
+</div>
+
+           <!-- Password -->
+<div class="space-y-1">
+    <label for="password" class="block text-sm font-medium text-slate-200">
+        Password
+    </label>
+
+    <input type="password"
+           name="password"
+           id="password"
+           required
+           class="w-full px-4 py-3 bg-slate-900/80 border border-slate-700/80 rounded-lg text-sm text-slate-100
+                  focus:ring-2 focus:ring-indigo-500/60 focus:border-indigo-400 transition-all
+                  hover:border-slate-500">
+
+    <p id="password-error" class="text-rose-400 text-xs hidden">
+        Password must be at least 8 characters, contain 1 uppercase letter and 1 special character.
+    </p>
+</div>
+
+            <!-- Phone Number with Country Code -->
+            <div class="space-y-1">
+                <label for="phone_number" class="block text-sm font-medium text-slate-200">Phone Number</label>
+                <div class="flex gap-2">
+                    <select name="country_code" id="country_code" required
+                            class="px-3 py-3 bg-slate-900/80 border border-slate-700/80 rounded-lg text-sm text-slate-100
+                                   focus:ring-2 focus:ring-indigo-500/60 focus:border-indigo-400 transition-all
+                                   hover:border-slate-500">
+                        <option value="+961">Lebanon (+961)</option>
+                        <option value="+1">USA (+1)</option>
+                        <option value="+44">UK (+44)</option>
+                        <option value="+33">France (+33)</option>
+                        <option value="+49">Germany (+49)</option>
+                        <!-- add more countries as needed -->
+                    </select>
+                    <input type="text" name="phone_number" id="phone_number" placeholder="71234567" required
+                           class="flex-1 px-4 py-3 bg-slate-900/80 border border-slate-700/80 rounded-lg text-sm text-slate-100
+                                  focus:ring-2 focus:ring-indigo-500/60 focus:border-indigo-400 transition-all
+                                  hover:border-slate-500">
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="space-y-1">
+                <label for="skills" class="block text-sm font-medium text-slate-200">Skills</label>
+                <textarea name="skills" id="skills" rows="3"
+                          class="w-full px-4 py-3 bg-slate-900/80 border border-slate-700/80 rounded-lg text-sm text-slate-100
+                                 focus:ring-2 focus:ring-indigo-500/60 focus:border-indigo-400 transition-all
+                                 hover:border-slate-500"></textarea>
+            </div>
+
+            <!-- Experience Years -->
+            <div class="space-y-1">
+                <label for="experience_years" class="block text-sm font-medium text-slate-200">Years of Experience</label>
+                <input type="number" name="experience_years" id="experience_years" min="0"
+                       class="w-full px-4 py-3 bg-slate-900/80 border border-slate-700/80 rounded-lg text-sm text-slate-100
+                              focus:ring-2 focus:ring-indigo-500/60 focus:border-indigo-400 transition-all
+                              hover:border-slate-500">
+            </div>
+
+            <!-- Location -->
+            <div class="space-y-1">
+                <label for="location" class="block text-sm font-medium text-slate-200">Location</label>
+                <input type="text" name="location" id="location"
+                       class="w-full px-4 py-3 bg-slate-900/80 border border-slate-700/80 rounded-lg text-sm text-slate-100
+                              focus:ring-2 focus:ring-indigo-500/60 focus:border-indigo-400 transition-all
+                              hover:border-slate-500">
+            </div>
+
+            <!-- CV Upload -->
+            <div class="space-y-1">
+                <label for="cv_file" class="block text-sm font-medium text-slate-200">Upload CV</label>
+                <input type="file" name="cv_file" id="cv_file" accept=".pdf,.doc,.docx"
+                       class="w-full text-sm text-slate-200">
+            </div>
+
+            <button type="submit" 
+                    class="w-full py-3 px-4 rounded-lg text-white text-sm font-medium
+                           bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500
+                           hover:from-blue-400 hover:via-indigo-400 hover:to-purple-400
+                           transform hover:scale-[1.01] transition-all duration-200
+                           hover:shadow-lg hover:shadow-blue-500/25">
+                Create Job Seeker Account
+            </button>
+        </form>
+
+        <p class="mt-6 text-center text-sm text-slate-300">
+            Already have an account? 
+            <a href="{{ url_for('auth.login') }}" class="text-indigo-300 hover:text-indigo-100 transition-colors hover:underline">
+                Sign in
+            </a>
+        </p>
+    </div>
+</div>
+
+<style>
+    @keyframes border-glow {
+        0%, 100% {
+            opacity: 1;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.5),
+                       0 0 30px rgba(59, 130, 246, 0.3),
+                       0 0 40px rgba(147, 51, 234, 0.3);
+        }
+        50% {
+            opacity: 0.5;
+            box-shadow: 0 0 24px rgba(16, 185, 129, 0.8),
+                       0 0 36px rgba(59, 130, 246, 0.6),
+                       0 0 48px rgba(147, 51, 234, 0.6);
+        }
+    }
+
+    @keyframes gradient-x {
+        0%, 100% {
+            background-size: 200% 200%;
+            background-position: left center;
+        }
+        50% {
+            background-size: 200% 200%;
+            background-position: right center;
+        }
+    }
+
+    .animate-border-glow {
+        animation: border-glow 3s ease-in-out infinite;
+    }
+
+    .animate-gradient-x {
+        animation: gradient-x 15s ease infinite;
+    }
+</style>
+<script>
+const emailInput = document.getElementById("email");
+const emailError = document.getElementById("email-error");
+
+emailInput.addEventListener("input", function () {
+
+    const emailValue = emailInput.value;
+    const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+    if (emailValue === "") {
+        emailError.classList.add("hidden");
+        emailInput.classList.remove("border-red-500");
+        return;
+    }
+
+    if (!emailPattern.test(emailValue)) {
+        emailError.classList.remove("hidden");
+        emailInput.classList.add("border-red-500");
+    } else {
+        emailError.classList.add("hidden");
+        emailInput.classList.remove("border-red-500");
+    }
+});
+const passwordInput = document.getElementById("password");
+const passwordError = document.getElementById("password-error");
+
+passwordInput.addEventListener("input", function () {
+
+    const passwordValue = passwordInput.value;
+
+    const minLength = passwordValue.length >= 8;
+    const hasUpperCase = /[A-Z]/.test(passwordValue);
+    const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(passwordValue);
+
+    if (passwordValue === "") {
+        passwordError.classList.add("hidden");
+        passwordInput.classList.remove("border-red-500");
+        return;
+    }
+
+    if (!minLength || !hasUpperCase || !hasSpecialChar) {
+        passwordError.classList.remove("hidden");
+        passwordInput.classList.add("border-red-500");
+    } else {
+        passwordError.classList.add("hidden");
+        passwordInput.classList.remove("border-red-500");
+    }
+});
+</script>
+{% endblock %}

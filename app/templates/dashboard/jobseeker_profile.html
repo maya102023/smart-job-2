@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+
+{% block title %}Job Seeker Profile{% endblock %}
+
+{% block extra_css %}
+<style>
+  .profile-bg {
+    background:
+      radial-gradient(circle at top left, rgba(59,130,246,0.28), transparent 60%),
+      radial-gradient(circle at top right, rgba(168,85,247,0.30), transparent 60%),
+      linear-gradient(135deg, #020617, #020617);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="pt-16 profile-bg min-h-screen text-slate-50">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+        <div class="glass-card p-6">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h1 class="text-2xl font-semibold bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-300 text-transparent bg-clip-text">
+                        Your profile
+                    </h1>
+                    <p class="mt-1 text-xs text-slate-400">
+                        Keep this information fresh so AI can match you to better roles.
+                    </p>
+                </div>
+                <a href="{{ url_for('jobseeker.dashboard') }}"
+                   class="hidden sm:inline-flex items-center px-3 py-1.5 rounded-lg border border-slate-700/80 bg-slate-900/80 text-[11px] text-slate-100 hover:border-indigo-400 hover:text-indigo-100 transition">
+                    Back to dashboard
+                </a>
+            </div>
+            <form method="POST" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300">Full Name</label>
+                        <input type="text" name="full_name" value="{{ job_seeker.full_name }}"
+                               class="mt-1 block w-full rounded-md border-slate-700 bg-slate-900/80 text-sm text-slate-100 focus:ring-indigo-500 focus:border-indigo-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300">Phone Number</label>
+                        <input type="text" name="phone_number" value="{{ job_seeker.phone_number or '' }}"
+                               class="mt-1 block w-full rounded-md border-slate-700 bg-slate-900/80 text-sm text-slate-100 focus:ring-indigo-500 focus:border-indigo-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300">Location</label>
+                        <input type="text" name="location" value="{{ job_seeker.location or '' }}"
+                               class="mt-1 block w-full rounded-md border-slate-700 bg-slate-900/80 text-sm text-slate-100 focus:ring-indigo-500 focus:border-indigo-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300">Preferences (JSON or text)</label>
+                        <input type="text" name="preferences" value="{{ job_seeker.preferences or '' }}"
+                               class="mt-1 block w-full rounded-md border-slate-700 bg-slate-900/80 text-sm text-slate-100 focus:ring-indigo-500 focus:border-indigo-400">
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <input id="notifications_enabled" type="checkbox" name="notifications_enabled"
+                           {% if job_seeker.notifications_enabled %}checked{% endif %}
+                           class="h-4 w-4 text-indigo-400 bg-slate-900/80 border-slate-700 rounded">
+                    <label for="notifications_enabled" class="text-xs text-slate-300">Enable notifications</label>
+                </div>
+                <div>
+                    <button type="submit"
+                            class="inline-flex items-center px-4 py-2 border border-transparent text-xs font-medium rounded-md shadow-sm text-white bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 hover:from-blue-400 hover:via-indigo-400 hover:to-purple-400">
+                        Save Profile
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="glass-card p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-lg font-semibold text-slate-50">CV Upload & Auto-fill</h2>
+                <form method="POST" action="{{ url_for('jobseeker.upload_cv') }}" enctype="multipart/form-data" class="flex items-center space-x-2">
+                    <input type="file" name="cv_file" accept=".txt,.pdf,.doc,.docx"
+                           class="text-xs text-slate-200">
+                    <button type="submit"
+                            class="inline-flex items-center px-3 py-2 border border-transparent text-xs font-medium rounded-md shadow-sm text-white bg-emerald-600 hover:bg-emerald-500">
+                        Upload & Parse CV
+                    </button>
+                </form>
+            </div>
+            <p class="text-xs text-slate-300">
+                Upload your CV once. The system will parse it and auto-fill your skills, experience,
+                education, and projects. You can review and edit them below.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="glass-card p-6">
+                <h3 class="text-sm font-semibold mb-3 text-slate-50">Skills</h3>
+                <ul class="list-disc list-inside space-y-1 text-xs text-slate-200">
+                    {% for skill in skills %}
+                        <li>{{ skill.skill_name }}{% if skill.proficiency_level %} – {{ skill.proficiency_level }}{% endif %}</li>
+                    {% else %}
+                        <li class="text-slate-400">No skills added yet. Upload your CV to auto-fill.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="glass-card p-6">
+                <h3 class="text-sm font-semibold mb-3 text-slate-50">Education</h3>
+                <ul class="space-y-2 text-xs text-slate-200">
+                    {% for edu in education_entries %}
+                        <li>
+                            <p class="font-medium text-slate-100">{{ edu.degree or 'Education' }} – {{ edu.institution_name }}</p>
+                            <p class="text-slate-400 text-[11px]">{{ edu.field_of_study or '' }}</p>
+                            {% if edu.description %}
+                                <p class="text-slate-300 mt-1">{{ edu.description }}</p>
+                            {% endif %}
+                        </li>
+                    {% else %}
+                        <li class="text-slate-400">No education records yet. Upload your CV to auto-fill.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="glass-card p-6">
+                <h3 class="text-sm font-semibold mb-3 text-slate-50">Experience</h3>
+                <ul class="space-y-2 text-xs text-slate-200">
+                    {% for exp in experiences %}
+                        <li>
+                            <p class="font-medium text-slate-100">{{ exp.job_title }} – {{ exp.company_name }}</p>
+                            {% if exp.description %}
+                                <p class="text-slate-300 mt-1">{{ exp.description }}</p>
+                            {% endif %}
+                        </li>
+                    {% else %}
+                        <li class="text-slate-400">No experience records yet. Upload your CV to auto-fill.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="glass-card p-6">
+                <h3 class="text-sm font-semibold mb-3 text-slate-50">Projects</h3>
+                <ul class="space-y-2 text-xs text-slate-200">
+                    {% for project in projects %}
+                        <li>
+                            <p class="font-medium text-slate-100">{{ project.title }}</p>
+                            {% if project.technologies %}
+                                <p class="text-slate-400 text-[11px]">{{ project.technologies }}</p>
+                            {% endif %}
+                            {% if project.description %}
+                                <p class="text-slate-300 mt-1">{{ project.description }}</p>
+                            {% endif %}
+                        </li>
+                    {% else %}
+                        <li class="text-slate-400">No projects yet. Upload your CV to auto-fill.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Employer Account - Job Portal{% endblock %}
+
+{% block extra_css %}
+<style>
+  .auth-bg {
+    background:
+      radial-gradient(circle at top left, rgba(59,130,246,0.28), transparent 60%),
+      radial-gradient(circle at top right, rgba(168,85,247,0.30), transparent 60%),
+      linear-gradient(135deg, #020617, #020617);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center auth-bg p-4 sm:p-6 lg:p-8">
+    <div class="w-full max-w-xl glass-card rounded-2xl p-7 border border-slate-700/70 bg-slate-950/80 shadow-[0_24px_80px_rgba(15,23,42,0.9)]">
+
+        <h2 class="text-3xl font-semibold mb-6 text-center
+                   bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-300
+                   text-transparent bg-clip-text">
+            Create Employer Account
+        </h2>
+
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="mb-4 p-3 rounded-lg text-xs {% if category == 'error' %}bg-rose-500/10 text-rose-200 border border-rose-500/40{% else %}bg-emerald-500/10 text-emerald-200 border border-emerald-500/40{% endif %}">
+                {{ message }}
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST" class="space-y-6">
+
+            <!-- Full Name -->
+            <div class="space-y-1">
+                <label class="block text-sm font-medium text-slate-200">Full Name</label>
+                <input type="text" name="full_name" required
+                       class="w-full px-4 py-3 bg-slate-900/80 border border-slate-700/80 rounded-lg text-sm text-slate-100 focus:ring-indigo-500 focus:border-indigo-400">
+            </div>
+
+            <!-- Email -->
+            <div class="space-y-1">
+                <label class="block text-sm font-medium text-slate-200">Email</label>
+                <input type="email" name="email" id="email" required
+                       class="w-full px-4 py-3 bg-slate-900/80 border border-slate-700/80 rounded-lg text-sm text-slate-100
+                              focus:ring-indigo-500 focus:border-indigo-400 invalid:border-rose-500">
+                <p id="email-error" class="text-rose-400 text-xs hidden">
+                    Please enter a valid email address.
+                </p>
+            </div>
+
+            <!-- Phone -->
+            <div class="space-y-1">
+                <label class="block text-sm font-medium text-slate-200">Phone</label>
+                <input type="text" name="phone_number" required
+                       class="w-full px-4 py-3 bg-slate-900/80 border border-slate-700/80 rounded-lg text-sm text-slate-100 focus:ring-indigo-500 focus:border-indigo-400">
+            </div>
+
+            <!-- Position -->
+            <div class="space-y-1">
+                <label class="block text-sm font-medium text-slate-200">Position Title</label>
+                <input type="text" name="position_title" required
+                       class="w-full px-4 py-3 bg-slate-900/80 border border-slate-700/80 rounded-lg text-sm text-slate-100 focus:ring-indigo-500 focus:border-indigo-400">
+            </div>
+
+            <!-- Password -->
+            <div class="space-y-1">
+                <label class="block text-sm font-medium text-slate-200">Password</label>
+                <input type="password" name="password1" id="password" required
+                       class="w-full px-4 py-3 bg-slate-900/80 border border-slate-700/80 rounded-lg text-sm text-slate-100 focus:ring-indigo-500 focus:border-indigo-400">
+                <p id="password-error" class="text-rose-400 text-xs hidden">
+                    Password must be at least 8 characters, contain 1 uppercase letter and 1 special character.
+                </p>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="space-y-1">
+                <label class="block text-sm font-medium text-slate-200">Confirm Password</label>
+                <input type="password" name="password2" required
+                       class="w-full px-4 py-3 bg-slate-900/80 border border-slate-700/80 rounded-lg text-sm text-slate-100 focus:ring-indigo-500 focus:border-indigo-400">
+            </div>
+
+            <button type="submit"
+                    class="w-full py-3 rounded-lg text-white text-sm font-medium bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 hover:from-blue-400 hover:via-indigo-400 hover:to-purple-400 shadow-lg shadow-blue-900/40">
+                Create Employer Account
+            </button>
+
+        </form>
+
+        <p class="mt-6 text-center text-sm text-slate-300">
+            Already have an account?
+            <a href="{{ url_for('auth.login') }}" class="text-indigo-300 hover:text-indigo-100 hover:underline">
+                Sign in
+            </a>
+        </p>
+    </div>
+</div>
+
+<script>
+const emailInput = document.getElementById("email");
+const emailError = document.getElementById("email-error");
+
+emailInput.addEventListener("input", function () {
+    const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+    if (!emailPattern.test(emailInput.value)) {
+        emailError.classList.remove("hidden");
+        emailInput.classList.add("border-red-500");
+    } else {
+        emailError.classList.add("hidden");
+        emailInput.classList.remove("border-red-500");
+    }
+});
+
+const passwordInput = document.getElementById("password");
+const passwordError = document.getElementById("password-error");
+
+passwordInput.addEventListener("input", function () {
+    const val = passwordInput.value;
+    const minLength = val.length >= 8;
+    const hasUpperCase = /[A-Z]/.test(val);
+    const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(val);
+
+    if (!minLength || !hasUpperCase || !hasSpecialChar) {
+        passwordError.classList.remove("hidden");
+        passwordInput.classList.add("border-red-500");
+    } else {
+        passwordError.classList.add("hidden");
+        passwordInput.classList.remove("border-red-500");
+    }
+});
+</script>
+{% endblock %}

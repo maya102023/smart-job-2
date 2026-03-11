@@ -1,0 +1,275 @@
+{% extends 'base.html' %}
+
+{% block title %}Job Seeker Dashboard - Job Board{% endblock %}
+
+{% block extra_css %}
+<style>
+    .bg-dashboard-gradient {
+        background: radial-gradient(circle at top left, rgba(59,130,246,0.25), transparent 55%),
+                    radial-gradient(circle at top right, rgba(168,85,247,0.3), transparent 55%),
+                    linear-gradient(to bottom right, #020617, #020617);
+    }
+    .glass-card {
+        background: linear-gradient(135deg, rgba(15,23,42,0.85), rgba(15,23,42,0.9));
+        border-radius: 1rem;
+        border: 1px solid rgba(148,163,184,0.25);
+        box-shadow:
+          0 18px 45px rgba(15,23,42,0.85),
+          0 0 0 1px rgba(15,23,42,0.9);
+    }
+    .stat-card {
+        position: relative;
+        overflow: hidden;
+    }
+    .stat-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at top left, rgba(59,130,246,0.35), transparent 55%);
+        opacity: 0.8;
+    }
+    .stat-card-inner {
+        position: relative;
+        z-index: 1;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="pt-16 bg-dashboard-gradient min-h-screen text-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+            <div>
+                <p class="text-xs uppercase tracking-[0.2em] text-blue-300/80">Welcome back</p>
+                <h1 class="mt-1 text-3xl sm:text-4xl font-semibold tracking-tight bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-300 text-transparent bg-clip-text">
+                    {{ job_seeker.full_name or "Your Job Seeker Dashboard" }}
+                </h1>
+                <p class="mt-2 text-sm text-slate-300/80 max-w-xl">
+                    Track your applications, respond to AI job suggestions, and keep your profile ready for the next opportunity.
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="{{ url_for('jobseeker.profile') }}"
+                   class="inline-flex items-center px-3 py-2 rounded-lg border border-slate-600/70 bg-slate-900/70 text-xs font-medium text-slate-100 hover:border-blue-400 hover:text-blue-200 hover:bg-slate-900 transition">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-2"></span>
+                    Edit profile & CV
+                </a>
+                <form method="POST" action="{{ url_for('jobseeker.run_matches') }}">
+                    <button type="submit"
+                            class="inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-medium text-white
+                                   bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500
+                                   hover:from-blue-400 hover:via-indigo-400 hover:to-purple-400
+                                   shadow-lg shadow-blue-900/40 transition">
+                        <span class="mr-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M4 4v5h.582M20 20v-5h-.581M5 9a7 7 0 0114 0M5 15a7 7 0 0014 0"/>
+                            </svg>
+                        </span>
+                        Find smart job matches
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass-card stat-card p-5">
+                <div class="stat-card-inner flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-medium uppercase tracking-wider text-slate-400">Total Applications</p>
+                        <p class="mt-2 text-3xl font-semibold text-slate-50">{{ total_applications }}</p>
+                    </div>
+                    <div class="w-9 h-9 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-300">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M8 7V3m8 4V3M5 11h14M5 19h14M5 11a2 2 0 012-2h10a2 2 0 012 2M5 19a2 2 0 002 2h10a2 2 0 002-2"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card stat-card p-5">
+                <div class="stat-card-inner flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-medium uppercase tracking-wider text-slate-400">Pending</p>
+                        <p class="mt-2 text-3xl font-semibold text-amber-300">{{ pending_applications }}</p>
+                    </div>
+                    <div class="w-9 h-9 rounded-full bg-amber-500/15 flex items-center justify-center text-amber-300">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M12 8v4l2.5 2.5M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card stat-card p-5">
+                <div class="stat-card-inner flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-medium uppercase tracking-wider text-slate-400">Accepted</p>
+                        <p class="mt-2 text-3xl font-semibold text-emerald-300">{{ accepted_applications }}</p>
+                    </div>
+                    <div class="w-9 h-9 rounded-full bg-emerald-500/15 flex items-center justify-center text-emerald-300">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main layout: applications + side panels -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
+            <!-- Applications -->
+            <section class="lg:col-span-2 glass-card p-5">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-semibold text-slate-50">Your Applications</h2>
+                        <p class="text-xs text-slate-400 mt-1">
+                            Keep an eye on where you stand for each role.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto border border-slate-700/60 rounded-xl bg-slate-900/40">
+                    <table class="min-w-full divide-y divide-slate-800 text-sm">
+                        <thead class="bg-slate-900/80 text-slate-300 uppercase text-[11px] tracking-wide">
+                            <tr>
+                                <th class="px-4 py-3 text-left">Job</th>
+                                <th class="px-4 py-3 text-left">Company</th>
+                                <th class="px-4 py-3 text-left">Applied</th>
+                                <th class="px-4 py-3 text-left">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/80 bg-slate-900/40">
+                            {% for application in applications %}
+                            <tr class="hover:bg-slate-800/60 transition">
+                                <td class="px-4 py-3 align-top">
+                                    <p class="font-medium text-slate-50">{{ application.job.title }}</p>
+                                    <p class="text-[11px] text-slate-400 mt-0.5">
+                                        {{ application.job.location }} • {{ application.job.job_type or '' }}
+                                    </p>
+                                </td>
+                                <td class="px-4 py-3 align-top">
+                                    <p class="text-sm text-slate-200">
+                                       {{ application.job.employer.company_name }}
+                                    </p>
+                                </td>
+                                <td class="px-4 py-3 align-top text-slate-300 text-xs">
+                                   {{ application.applied_at }}
+                                </td>
+                                <td class="px-4 py-3 align-top">
+                                    {% if application.status == 'pending' %}
+                                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-medium bg-amber-500/15 text-amber-300 border border-amber-400/30">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-amber-300 mr-1.5"></span>
+                                            Pending (awaiting recruiter)
+                                        </span>
+                                    {% elif application.status == 'accepted' %}
+                                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 mr-1.5"></span>
+                                            Accepted
+                                        </span>
+                                    {% elif application.status == 'rejected' %}
+                                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-medium bg-rose-500/15 text-rose-300 border border-rose-400/30">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-rose-300 mr-1.5"></span>
+                                            Rejected
+                                        </span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center text-slate-400 py-6 text-sm">
+                                    No applications yet. Start exploring jobs and apply to see them here.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Side column: notifications + profile snapshot -->
+            <section class="space-y-5">
+                <!-- Notifications -->
+                <div class="glass-card p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-base font-semibold text-slate-50">Notifications</h2>
+                        <span class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">
+                            AI & status updates
+                        </span>
+                    </div>
+                    <div class="space-y-3 max-h-72 overflow-y-auto pr-1 custom-scroll">
+                        {% for n in notifications %}
+                            <div class="rounded-lg border border-slate-700/70 bg-slate-900/60 p-3">
+                                <p class="text-xs font-medium text-slate-100">
+                                    {{ n.message }}
+                                </p>
+                                <p class="text-[10px] uppercase tracking-wide text-slate-400 mt-1">
+                                    {{ n.notification_type }}
+                                </p>
+
+                                {% if n.notification_type == 'new_job_match' and not n.job_seeker_response %}
+                                    <form method="POST"
+                                          action="{{ url_for('jobseeker.respond_to_notification', notification_id=n.notification_id) }}"
+                                          class="mt-2 flex space-x-2">
+                                        <button name="response" value="yes" type="submit"
+                                                class="flex-1 px-2.5 py-1.5 text-[11px] font-medium rounded-md bg-emerald-500/90 text-white hover:bg-emerald-400">
+                                            Yes, I’m interested
+                                        </button>
+                                        <button name="response" value="no" type="submit"
+                                                class="flex-1 px-2.5 py-1.5 text-[11px] font-medium rounded-md bg-slate-800 text-slate-100 hover:bg-slate-700">
+                                            No, skip
+                                        </button>
+                                    </form>
+                                {% elif n.job_seeker_response %}
+                                    <p class="text-[11px] text-slate-400 mt-1">
+                                        You responded:
+                                        <span class="font-semibold text-slate-200">
+                                            {{ n.job_seeker_response|capitalize }}
+                                        </span>
+                                    </p>
+                                {% endif %}
+                            </div>
+                        {% else %}
+                            <p class="text-xs text-slate-400">
+                                No notifications yet. Once AI finds promising matches or your applications move,
+                                they’ll appear here.
+                            </p>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Profile snapshot -->
+                <div class="glass-card p-5">
+                    <h2 class="text-base font-semibold text-slate-50 mb-3">Profile Snapshot</h2>
+                    <div class="space-y-1.5 text-xs text-slate-300">
+                        <p><span class="text-slate-400">Name:</span> {{ job_seeker.full_name }}</p>
+                        <p><span class="text-slate-400">Email:</span> {{ job_seeker.user.email if job_seeker.user else '' }}</p>
+                        <p><span class="text-slate-400">Location:</span> {{ job_seeker.location or 'Not set' }}</p>
+                        <p>
+                            <span class="text-slate-400">Notifications:</span>
+                            {% if job_seeker.notifications_enabled %}
+                                <span class="ml-1 inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+                                    Enabled
+                                </span>
+                            {% else %}
+                                <span class="ml-1 inline-flex items-center px-2 py-0.5 rounded-full bg-slate-700/80 text-slate-200 border border-slate-500/60">
+                                    Disabled
+                                </span>
+                            {% endif %}
+                        </p>
+                    </div>
+                    <p class="mt-3 text-[11px] text-slate-400">
+                        Keep your profile and CV updated so the AI can suggest better matching roles for you.
+                    </p>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+{% endblock %}

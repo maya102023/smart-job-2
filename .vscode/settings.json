@@ -1,0 +1,9 @@
+{
+    "python-envs.pythonProjects": [],
+    "python.analysis.extraPaths": [
+        "./app"
+    ],
+    "cursorpyright.analysis.extraPaths": [
+        "./app"
+    ]
+}

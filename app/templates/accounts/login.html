@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - Job Portal{% endblock %}
+
+{% block extra_css %}
+<style>
+  .auth-bg {
+    background:
+      radial-gradient(circle at top left, rgba(59,130,246,0.28), transparent 60%),
+      radial-gradient(circle at top right, rgba(168,85,247,0.30), transparent 60%),
+      linear-gradient(135deg, #020617, #020617);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center auth-bg p-4 sm:p-6 lg:p-8">
+    <div class="w-full max-w-md glass-card rounded-2xl p-8 border border-slate-700/70 bg-slate-950/80 shadow-[0_24px_80px_rgba(15,23,42,0.9)]">
+        
+        <div class="text-center mb-7">
+            <h2 class="text-3xl font-semibold bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-300 
+                       text-transparent bg-clip-text">
+                Welcome back
+            </h2>
+            <p class="mt-2 text-xs text-slate-400">
+                Sign in as a job seeker or employer to continue.
+            </p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="mb-4 p-3 rounded-lg text-xs {% if category == 'error' %}bg-rose-500/10 text-rose-200 border border-rose-500/40{% else %}bg-emerald-500/10 text-emerald-200 border border-emerald-500/40{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" class="space-y-6">
+            <!-- User Type Selection -->
+            <div class="flex justify-center gap-3 mb-6 text-[11px]">
+                <label class="inline-flex items-center px-3 py-1.5 rounded-full border border-slate-600/80 bg-slate-900/70 text-slate-200 cursor-pointer">
+                    <input type="radio" name="user_type" value="job_seeker" class="form-radio text-indigo-400 mr-2" checked>
+                    <span>Job Seeker</span>
+                </label>
+                <label class="inline-flex items-center px-3 py-1.5 rounded-full border border-slate-700/80 bg-slate-900/70 text-slate-200 cursor-pointer">
+                    <input type="radio" name="user_type" value="employer" class="form-radio text-indigo-400 mr-2">
+                    <span>Employer</span>
+                </label>
+            </div>
+
+            <!-- Username/Email Field -->
+            <div>
+                <label for="username_or_email" class="block text-xs font-medium text-slate-300">
+                    Username or Email
+                </label>
+                <input type="text" id="username_or_email" name="username_or_email" required
+                       class="mt-1 block w-full px-4 py-2.5 bg-slate-900/70 border border-slate-700/70 rounded-lg text-sm
+                              focus:ring-2 focus:ring-indigo-500/60 focus:border-indigo-400 transition-all
+                              hover:border-slate-500 text-slate-100 placeholder:text-slate-500">
+            </div>
+
+            <!-- Password Field -->
+            <div>
+                <label for="password" class="block text-xs font-medium text-slate-300">
+                    Password
+                </label>
+                <input type="password" id="password" name="password" required
+                       class="mt-1 block w-full px-4 py-2.5 bg-slate-900/70 border border-slate-700/70 rounded-lg text-sm
+                              focus:ring-2 focus:ring-indigo-500/60 focus:border-indigo-400 transition-all
+                              hover:border-slate-500 text-slate-100 placeholder:text-slate-500">
+            </div>
+
+            <!-- Remember Me -->
+            <div class="flex items-center justify-between">
+                <label class="inline-flex items-center text-xs text-slate-400">
+                    <input type="checkbox" name="remember" class="form-checkbox text-indigo-400 bg-slate-900/80 border-slate-700/80">
+                    <span class="ml-2">Remember me on this device</span>
+                </label>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" 
+                    class="w-full py-2.5 px-4 rounded-lg text-white text-sm font-medium
+                           bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500
+                           hover:from-blue-400 hover:via-indigo-400 hover:to-purple-400
+                           transform hover:scale-[1.01] transition-all duration-150 shadow-lg shadow-blue-900/40">
+                Sign In
+            </button>
+        </form>
+
+        <!-- Sign Up Link -->
+        <p class="mt-6 text-center text-xs text-slate-400">
+            Don't have an account? 
+            <a href="{{ url_for('auth.signup_choice') }}" 
+               class="text-indigo-300 hover:text-indigo-100 transition-colors hover:underline">
+                Create one in seconds
+            </a>
+        </p>
+    </div>
+</div>
+{% endblock %}

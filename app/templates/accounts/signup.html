@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Account - Job Portal{% endblock %}
+
+{% block extra_css %}
+<style>
+  .auth-bg {
+    background:
+      radial-gradient(circle at top left, rgba(59,130,246,0.28), transparent 60%),
+      radial-gradient(circle at top right, rgba(168,85,247,0.30), transparent 60%),
+      linear-gradient(135deg, #020617, #020617);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center auth-bg p-4 sm:p-6 lg:p-8">
+    <div class="w-[95%] sm:w-[85%] md:w-[75%] lg:w-[520px] glass-card rounded-2xl p-5 sm:p-7 lg:p-8 border border-slate-700/70 bg-slate-950/80 shadow-[0_24px_80px_rgba(15,23,42,0.9)]">
+        
+        <h2 class="text-2xl sm:text-3xl font-semibold mb-6 sm:mb-8 text-center
+                   bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-300 
+                   text-transparent bg-clip-text">
+            Create your account
+        </h2>
+
+        <div class="space-y-4 sm:space-y-5">
+            <!-- Job Seeker Card -->
+            <a href="{{ url_for('jobseeker.signup_job_seeker') }}"
+               class="block p-4 sm:p-5 rounded-xl border border-slate-700/70 bg-slate-950/70
+                      hover:border-blue-400/70 hover:bg-slate-900/80 transition-all duration-200 transform hover:scale-[1.01]">
+                <div class="flex items-center space-x-3 sm:space-x-4">
+                    <div class="p-2.5 sm:p-3 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-lg shrink-0">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                  d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-semibold text-slate-50">Join as Job Seeker</h3>
+                        <p class="text-[11px] sm:text-xs text-slate-300 mt-0.5">
+                            Upload your CV once, get AI‑powered matches, and track every application.
+                        </p>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Employer Card -->
+            <a href="{{ url_for('employer.signup_employer') }}" 
+               class="block p-4 sm:p-5 rounded-xl border border-slate-700/70 bg-slate-950/70
+                      hover:border-purple-400/70 hover:bg-slate-900/80 transition-all duration-200 transform hover:scale-[1.01]">
+                <div class="flex items-center space-x-3 sm:space-x-4">
+                    <div class="p-2.5 sm:p-3 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg shrink-0">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                  d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-semibold text-slate-50">Join as Employer</h3>
+                        <p class="text-[11px] sm:text-xs text-slate-300 mt-0.5">
+                            Post jobs, review AI‑ranked applicants, and manage hiring in one place.
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <p class="mt-6 sm:mt-7 text-center text-[11px] sm:text-xs text-slate-400">
+            Already have an account? 
+            <a href="{{ url_for('auth.login') }}" 
+               class="font-medium text-indigo-300 hover:text-indigo-100 transition-colors hover:underline">
+                Sign in
+            </a>
+        </p>
+    </div>
+</div>
+{% endblock %}
