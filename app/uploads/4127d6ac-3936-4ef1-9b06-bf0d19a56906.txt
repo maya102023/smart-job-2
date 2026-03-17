@@ -1,0 +1,8 @@
+Skills
+Python, Flask, SQL, JavaScript
+Work Experience
+Software Engineer at X – Built APIs...
+Education
+BSc Computer Science – Some University
+Projects
+Smart Job Platform – Flask, MySQL

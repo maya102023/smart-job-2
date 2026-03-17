@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign Up with Phone - Job Portal{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center auth-bg p-4 sm:p-6 lg:p-8">
+    <div class="w-full max-w-md glass-card rounded-2xl p-7 border border-slate-700/70 bg-slate-950/80 shadow-[0_24px_80px_rgba(15,23,42,0.9)]">
+        <h2 class="text-2xl font-semibold mb-4 text-center
+                   bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-300
+                   text-transparent bg-clip-text">
+            Phone-based sign up
+        </h2>
+        <p class="text-sm text-slate-300 mb-6 text-center">
+            Phone-based sign up will be available soon. For now, please create your account using your email address.
+        </p>
+
+        <form method="POST" class="space-y-4">
+            <div class="space-y-1">
+                <label class="block text-sm font-medium text-slate-200">
+                    Phone number
+                </label>
+                <input type="tel"
+                       name="phone_number"
+                       inputmode="tel"
+                       class="w-full px-4 py-3 bg-slate-900/80 border border-slate-700/80 rounded-lg text-sm text-slate-100 focus:ring-indigo-500 focus:border-indigo-400"
+                       placeholder="+961 71234567">
+            </div>
+
+            <button type="submit"
+                    class="w-full py-3 rounded-lg text-white text-sm font-medium bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 hover:from-blue-400 hover:via-indigo-400 hover:to-purple-400 shadow-lg shadow-blue-900/40">
+                Continue
+            </button>
+
+            <button type="button"
+                    onclick="window.location.href='{{ url_for('auth.signup_choice') }}'"    
+                    class="w-full mt-2 py-2 rounded-lg text-sm font-medium text-slate-200 border border-slate-600 hover:bg-slate-900/60">
+                Go back to email sign up
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+

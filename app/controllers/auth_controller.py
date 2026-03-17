@@ -57,6 +57,29 @@ def login():
     return render_template("accounts/login.html")
 
 
+@auth_bp.route("/login/google")
+def google_login():
+    """
+    Placeholder endpoint for Google OAuth sign-in.
+    In production, this should start the real Google OAuth flow.
+    """
+    flash("Google sign-in is not configured yet. Please continue with email and password for now.", "info")
+    return redirect(url_for("auth.login"))
+
+
+@auth_bp.route("/signup/phone", methods=["GET", "POST"])
+def phone_signup():
+    """
+    Minimal phone-based signup placeholder.
+    Currently just informs the user and redirects to the standard signup choice.
+    """
+    if request.method == "POST":
+        flash("Phone-based signup is not fully configured yet. Please sign up with email instead.", "info")
+        return redirect(url_for("auth.signup_choice"))
+
+    return render_template("accounts/signup_phone.html")
+
+
 @auth_bp.route("/logout")
 def logout():
     session.clear()

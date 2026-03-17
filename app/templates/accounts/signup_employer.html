@@ -17,11 +17,37 @@
 <div class="min-h-screen flex items-center justify-center auth-bg p-4 sm:p-6 lg:p-8">
     <div class="w-full max-w-xl glass-card rounded-2xl p-7 border border-slate-700/70 bg-slate-950/80 shadow-[0_24px_80px_rgba(15,23,42,0.9)]">
 
-        <h2 class="text-3xl font-semibold mb-6 text-center
+        <h2 class="text-3xl font-semibold mb-4 text-center
                    bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-300
                    text-transparent bg-clip-text">
             Create Employer Account
         </h2>
+
+        <!-- Alternative sign up methods -->
+        <div class="space-y-2 mb-6">
+            <a href="{{ url_for('auth.google_login') }}"
+               class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-sm font-medium
+                      bg-slate-900/70 border border-slate-700/80 text-slate-100
+                      hover:bg-slate-800 hover:border-slate-500 transition-colors">
+                <span class="inline-block w-4 h-4 rounded-full bg-gradient-to-br from-yellow-400 via-red-500 to-blue-500"></span>
+                <span>Continue with Google</span>
+            </a>
+
+            <a href="{{ url_for('auth.phone_signup') }}"
+               class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-sm font-medium
+                      bg-slate-900/70 border border-slate-700/80 text-slate-100
+                      hover:bg-slate-800 hover:border-slate-500 transition-colors">
+                <span class="inline-block w-4 h-4 rounded-full bg-emerald-500/80"></span>
+                <span>Sign up with phone number</span>
+            </a>
+
+            <div class="relative flex items-center justify-center py-2">
+                <div class="h-px bg-slate-700/80 w-full"></div>
+                <span class="absolute px-3 text-xs uppercase tracking-wide text-slate-400 bg-slate-950">
+                    or continue with email
+                </span>
+            </div>
+        </div>
 
         <!-- Flash messages -->
         {% with messages = get_flashed_messages(with_categories=true) %}
@@ -35,7 +61,6 @@
         {% endwith %}
 
         <form method="POST" class="space-y-6">
-
             <!-- Full Name -->
             <div class="space-y-1">
                 <label class="block text-sm font-medium text-slate-200">Full Name</label>
@@ -45,25 +70,46 @@
 
             <!-- Email -->
             <div class="space-y-1">
-                <label class="block text-sm font-medium text-slate-200">Email</label>
+                <label class="block text-sm font-medium text-slate-200">Work email</label>
                 <input type="email" name="email" id="email" required
                        class="w-full px-4 py-3 bg-slate-900/80 border border-slate-700/80 rounded-lg text-sm text-slate-100
                               focus:ring-indigo-500 focus:border-indigo-400 invalid:border-rose-500">
                 <p id="email-error" class="text-rose-400 text-xs hidden">
-                    Please enter a valid email address.
+                    Please enter a valid work email address.
                 </p>
             </div>
 
-            <!-- Phone -->
+            <!-- Phone with country code -->
             <div class="space-y-1">
-                <label class="block text-sm font-medium text-slate-200">Phone</label>
-                <input type="text" name="phone_number" required
-                       class="w-full px-4 py-3 bg-slate-900/80 border border-slate-700/80 rounded-lg text-sm text-slate-100 focus:ring-indigo-500 focus:border-indigo-400">
+                <label class="block text-sm font-medium text-slate-200">
+                    Phone number
+                </label>
+                <div class="flex gap-2">
+                    <select name="country_code" required
+                            class="px-3 py-3 bg-slate-900/80 border border-slate-700/80 rounded-lg text-sm text-slate-100
+                                   focus:ring-indigo-500 focus:border-indigo-400">
+                        <option value="+961">Lebanon (+961)</option>
+                        <option value="+1">United States (+1)</option>
+                        <option value="+44">United Kingdom (+44)</option>
+                        <option value="+33">France (+33)</option>
+                        <option value="+49">Germany (+49)</option>
+                    </select>
+                    <input type="tel"
+                           name="phone_number"
+                           inputmode="tel"
+                           pattern="^[0-9]{6,15}$"
+                           placeholder="71234567"
+                           class="flex-1 px-4 py-3 bg-slate-900/80 border border-slate-700/80 rounded-lg text-sm text-slate-100 focus:ring-indigo-500 focus:border-indigo-400"
+                           aria-describedby="employer-phone-helper">
+                </div>
+                <p id="employer-phone-helper" class="text-xs text-slate-400">
+                    Enter digits only, without leading zeros or country code. We’ll combine it with your selected country.
+                </p>
             </div>
 
-            <!-- Position -->
+            <!-- Role / position -->
             <div class="space-y-1">
-                <label class="block text-sm font-medium text-slate-200">Position Title</label>
+                <label class="block text-sm font-medium text-slate-200">Your role / job title</label>
                 <input type="text" name="position_title" required
                        class="w-full px-4 py-3 bg-slate-900/80 border border-slate-700/80 rounded-lg text-sm text-slate-100 focus:ring-indigo-500 focus:border-indigo-400">
             </div>
@@ -71,23 +117,16 @@
             <!-- Password -->
             <div class="space-y-1">
                 <label class="block text-sm font-medium text-slate-200">Password</label>
-                <input type="password" name="password1" id="password" required
+                <input type="password" name="password" id="password" required
                        class="w-full px-4 py-3 bg-slate-900/80 border border-slate-700/80 rounded-lg text-sm text-slate-100 focus:ring-indigo-500 focus:border-indigo-400">
                 <p id="password-error" class="text-rose-400 text-xs hidden">
                     Password must be at least 8 characters, contain 1 uppercase letter and 1 special character.
                 </p>
             </div>
 
-            <!-- Confirm Password -->
-            <div class="space-y-1">
-                <label class="block text-sm font-medium text-slate-200">Confirm Password</label>
-                <input type="password" name="password2" required
-                       class="w-full px-4 py-3 bg-slate-900/80 border border-slate-700/80 rounded-lg text-sm text-slate-100 focus:ring-indigo-500 focus:border-indigo-400">
-            </div>
-
             <button type="submit"
                     class="w-full py-3 rounded-lg text-white text-sm font-medium bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 hover:from-blue-400 hover:via-indigo-400 hover:to-purple-400 shadow-lg shadow-blue-900/40">
-                Create Employer Account
+                Generate verification code
             </button>
 
         </form>
@@ -105,33 +144,37 @@
 const emailInput = document.getElementById("email");
 const emailError = document.getElementById("email-error");
 
-emailInput.addEventListener("input", function () {
-    const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-    if (!emailPattern.test(emailInput.value)) {
-        emailError.classList.remove("hidden");
-        emailInput.classList.add("border-red-500");
-    } else {
-        emailError.classList.add("hidden");
-        emailInput.classList.remove("border-red-500");
-    }
-});
+if (emailInput) {
+    emailInput.addEventListener("input", function () {
+        const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+        if (!emailPattern.test(emailInput.value)) {
+            emailError.classList.remove("hidden");
+            emailInput.classList.add("border-red-500");
+        } else {
+            emailError.classList.add("hidden");
+            emailInput.classList.remove("border-red-500");
+        }
+    });
+}
 
 const passwordInput = document.getElementById("password");
 const passwordError = document.getElementById("password-error");
 
-passwordInput.addEventListener("input", function () {
-    const val = passwordInput.value;
-    const minLength = val.length >= 8;
-    const hasUpperCase = /[A-Z]/.test(val);
-    const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(val);
+if (passwordInput) {
+    passwordInput.addEventListener("input", function () {
+        const val = passwordInput.value;
+        const minLength = val.length >= 8;
+        const hasUpperCase = /[A-Z]/.test(val);
+        const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(val);
 
-    if (!minLength || !hasUpperCase || !hasSpecialChar) {
-        passwordError.classList.remove("hidden");
-        passwordInput.classList.add("border-red-500");
-    } else {
-        passwordError.classList.add("hidden");
-        passwordInput.classList.remove("border-red-500");
-    }
-});
+        if (!minLength || !hasUpperCase || !hasSpecialChar) {
+            passwordError.classList.remove("hidden");
+            passwordInput.classList.add("border-red-500");
+        } else {
+            passwordError.classList.add("hidden");
+            passwordInput.classList.remove("border-red-500");
+        }
+    });
+}
 </script>
 {% endblock %}

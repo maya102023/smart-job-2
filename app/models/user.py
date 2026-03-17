@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 from sqlalchemy.dialects.postgresql import UUID  # For PostgreSQL; for MySQL we’ll use String
-from sqlalchemy import Column, String, Boolean, Enum, DateTime
+from sqlalchemy import Column, String, Boolean, Enum, DateTime, UniqueConstraint
 from .. import db  # Import SQLAlchemy instance
 
 class User(db.Model):
@@ -14,8 +14,8 @@ class User(db.Model):
     # Primary key: UUID for security
     user_id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
 
-    # Email (must be unique)
-    email = Column(String(255), unique=True, nullable=False)
+    # Email (unique per role, not globally)
+    email = Column(String(255), nullable=False)
 
     # Hashed password
     password_hash = Column(String(255), nullable=False)
@@ -29,6 +29,12 @@ class User(db.Model):
     # Timestamps
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+    # Application-level uniqueness: same email can exist for different roles,
+    # but not twice for the same role.
+    __table_args__ = (
+        UniqueConstraint("email", "role", name="uq_users_email_role"),
+    )
 
     def __repr__(self):
         return f"<User {self.email} ({self.role})>"
